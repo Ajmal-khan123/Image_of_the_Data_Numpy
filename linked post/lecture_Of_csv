@@ -1,0 +1,703 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "c304b775-c5eb-472c-87e3-cea5086012c0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "707746ea-62bb-4b2a-a93c-709fd1ef78e6",
+   "metadata": {},
+   "source": [
+    "<h1>To load  the data </h1>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "5b433417-f97c-4c14-93d3-7bedaa9ec779",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "   enrollee_id      city  city_development_index gender  \\\n",
+      "0         8949  city_103                   0.920   Male   \n",
+      "1        29725   city_40                   0.776   Male   \n",
+      "2        11561   city_21                   0.624    NaN   \n",
+      "3        33241  city_115                   0.789    NaN   \n",
+      "4          666  city_162                   0.767   Male   \n",
+      "\n",
+      "       relevent_experience enrolled_university education_level  \\\n",
+      "0  Has relevent experience       no_enrollment        Graduate   \n",
+      "1   No relevent experience       no_enrollment        Graduate   \n",
+      "2   No relevent experience    Full time course        Graduate   \n",
+      "3   No relevent experience                 NaN        Graduate   \n",
+      "4  Has relevent experience       no_enrollment         Masters   \n",
+      "\n",
+      "  major_discipline experience company_size    company_type last_new_job  \\\n",
+      "0             STEM        >20          NaN             NaN            1   \n",
+      "1             STEM         15        50-99         Pvt Ltd           >4   \n",
+      "2             STEM          5          NaN             NaN        never   \n",
+      "3  Business Degree         <1          NaN         Pvt Ltd        never   \n",
+      "4             STEM        >20        50-99  Funded Startup            4   \n",
+      "\n",
+      "   training_hours  target  \n",
+      "0            36.0     1.0  \n",
+      "1            47.0     0.0  \n",
+      "2            83.0     0.0  \n",
+      "3            52.0     1.0  \n",
+      "4             8.0     0.0  \n"
+     ]
+    }
+   ],
+   "source": [
+    "df=pd.read_csv('C:/Users/Nabil_Ajmal khan/OneDrive/Desktop/apply/aug_train.csv')\n",
+    "print(df.head())"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5b83c38e-88a5-44a5-a47a-053a08511e6f",
+   "metadata": {},
+   "source": [
+    "<h3>#here we will use the seperator operator to get the seperation!</h3>\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "d50d48e9-561e-49ce-8424-5576361fe3df",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "   enrollee_id      city  city_development_index gender  \\\n",
+      "0         8949  city_103                   0.920   Male   \n",
+      "1        29725   city_40                   0.776   Male   \n",
+      "2        11561   city_21                   0.624    NaN   \n",
+      "3        33241  city_115                   0.789    NaN   \n",
+      "4          666  city_162                   0.767   Male   \n",
+      "\n",
+      "       relevent_experience enrolled_university education_level  \\\n",
+      "0  Has relevent experience       no_enrollment        Graduate   \n",
+      "1   No relevent experience       no_enrollment        Graduate   \n",
+      "2   No relevent experience    Full time course        Graduate   \n",
+      "3   No relevent experience                 NaN        Graduate   \n",
+      "4  Has relevent experience       no_enrollment         Masters   \n",
+      "\n",
+      "  major_discipline experience company_size    company_type last_new_job  \\\n",
+      "0             STEM        >20          NaN             NaN            1   \n",
+      "1             STEM         15        50-99         Pvt Ltd           >4   \n",
+      "2             STEM          5          NaN             NaN        never   \n",
+      "3  Business Degree         <1          NaN         Pvt Ltd        never   \n",
+      "4             STEM        >20        50-99  Funded Startup            4   \n",
+      "\n",
+      "   training_hours  target  \n",
+      "0            36.0     1.0  \n",
+      "1            47.0     0.0  \n",
+      "2            83.0     0.0  \n",
+      "3            52.0     1.0  \n",
+      "4             8.0     0.0  \n"
+     ]
+    }
+   ],
+   "source": [
+    "print(df.head(),sep='\\t')"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6680a5b5-f96e-4ede-a7f4-16b619b2dea9",
+   "metadata": {},
+   "source": [
+    "<h2>____We____will__get___information___about____the___data_set__________<\\h2>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "4d44b1c1-4400-446e-8180-fc00a2357f40",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "<class 'pandas.DataFrame'>\n",
+      "RangeIndex: 10236 entries, 0 to 10235\n",
+      "Data columns (total 14 columns):\n",
+      " #   Column                  Non-Null Count  Dtype  \n",
+      "---  ------                  --------------  -----  \n",
+      " 0   enrollee_id             10236 non-null  int64  \n",
+      " 1   city                    10236 non-null  str    \n",
+      " 2   city_development_index  10236 non-null  float64\n",
+      " 3   gender                  7878 non-null   str    \n",
+      " 4   relevent_experience     10236 non-null  str    \n",
+      " 5   enrolled_university     10033 non-null  str    \n",
+      " 6   education_level         9992 non-null   str    \n",
+      " 7   major_discipline        8715 non-null   str    \n",
+      " 8   experience              10207 non-null  str    \n",
+      " 9   company_size            7042 non-null   str    \n",
+      " 10  company_type            6967 non-null   str    \n",
+      " 11  last_new_job            10006 non-null  str    \n",
+      " 12  training_hours          10235 non-null  float64\n",
+      " 13  target                  10235 non-null  float64\n",
+      "dtypes: float64(3), int64(1), str(10)\n",
+      "memory usage: 1.1 MB\n",
+      "None\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(df.info())"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "385136e0-4b05-43fd-a46d-4ff84ee9feba",
+   "metadata": {},
+   "source": [
+    "#here we will check the null value in the data set\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "f8f40ec7-ffb0-4824-b71a-6cf28a262bd2",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "                 city  city_development_index gender      relevent_experience  \\\n",
+      "enrollee_id                                                                     \n",
+      "8949         city_103                   0.920   Male  Has relevent experience   \n",
+      "29725         city_40                   0.776   Male   No relevent experience   \n",
+      "11561         city_21                   0.624    NaN   No relevent experience   \n",
+      "33241        city_115                   0.789    NaN   No relevent experience   \n",
+      "666          city_162                   0.767   Male  Has relevent experience   \n",
+      "...               ...                     ...    ...                      ...   \n",
+      "2785          city_21                   0.624   Male   No relevent experience   \n",
+      "16221        city_102                   0.804   Male  Has relevent experience   \n",
+      "15749        city_136                   0.897    NaN  Has relevent experience   \n",
+      "23759         city_21                   0.624    NaN   No relevent experience   \n",
+      "24692        city_142                   0.727   Male  Has relevent experience   \n",
+      "\n",
+      "            enrolled_university education_level major_discipline experience  \\\n",
+      "enrollee_id                                                                   \n",
+      "8949              no_enrollment        Graduate             STEM        >20   \n",
+      "29725             no_enrollment        Graduate             STEM         15   \n",
+      "11561          Full time course        Graduate             STEM          5   \n",
+      "33241                       NaN        Graduate  Business Degree         <1   \n",
+      "666               no_enrollment         Masters             STEM        >20   \n",
+      "...                         ...             ...              ...        ...   \n",
+      "2785              no_enrollment         Masters             STEM          2   \n",
+      "16221             no_enrollment         Masters             STEM        >20   \n",
+      "15749             no_enrollment         Masters             STEM          4   \n",
+      "23759                       NaN     High School              NaN          6   \n",
+      "24692          Full time course        Graduate             STEM          5   \n",
+      "\n",
+      "            company_size    company_type last_new_job  training_hours  target  \n",
+      "enrollee_id                                                                    \n",
+      "8949                 NaN             NaN            1            36.0     1.0  \n",
+      "29725              50-99         Pvt Ltd           >4            47.0     0.0  \n",
+      "11561                NaN             NaN        never            83.0     0.0  \n",
+      "33241                NaN         Pvt Ltd        never            52.0     1.0  \n",
+      "666                50-99  Funded Startup            4             8.0     0.0  \n",
+      "...                  ...             ...          ...             ...     ...  \n",
+      "2785                 NaN             NaN        never            30.0     0.0  \n",
+      "16221            500-999         Pvt Ltd           >4           168.0     0.0  \n",
+      "15749          5000-9999   Public Sector            1           130.0     0.0  \n",
+      "23759                NaN             NaN        never            28.0     1.0  \n",
+      "24692                 10             NaN          NaN             NaN     NaN  \n",
+      "\n",
+      "[10236 rows x 13 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "df = pd.read_csv(\n",
+    "    \"C:/Users/Nabil_Ajmal khan/OneDrive/Desktop/apply/aug_train.csv\",\n",
+    "    index_col=\"enrollee_id\"\n",
+    ")\n",
+    "\n",
+    "print(df)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a2c367b9-b8af-4a7a-bb03-fff994089839",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "#index_col it act is when you will the col name with index then the index col will act like a rows."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c9b50637-1143-40e1-ba17-fc9c4020e794",
+   "metadata": {},
+   "source": [
+    "<h2>To  print the specified column</h2>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "1af5a96f-5a25-43cd-aa3e-c14106b8b334",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "To print the specified column\n",
+      "       enrollee_id    company_type\n",
+      "0             8949             NaN\n",
+      "1            29725         Pvt Ltd\n",
+      "2            11561             NaN\n",
+      "3            33241         Pvt Ltd\n",
+      "4              666  Funded Startup\n",
+      "...            ...             ...\n",
+      "10231         2785             NaN\n",
+      "10232        16221         Pvt Ltd\n",
+      "10233        15749   Public Sector\n",
+      "10234        23759             NaN\n",
+      "10235        24692             NaN\n",
+      "\n",
+      "[10236 rows x 2 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "df = pd.read_csv(\n",
+    "    \"C:/Users/Nabil_Ajmal khan/OneDrive/Desktop/apply/aug_train.csv\",\n",
+    "    usecols=['enrollee_id','company_type']\n",
+    ")\n",
+    "print(\"To print the specified column\")\n",
+    "print(df)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "3d480434-6adf-488f-8d94-03a89496a0d0",
+   "metadata": {},
+   "source": [
+    "<h2>Now we will apply the skip row operator on the data </h2>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "947cd782-b4ef-4fa1-b48f-d13bf7a14032",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "       29725   city_40  0.7759999999999999  Male   No relevent experience  \\\n",
+      "0      11561   city_21               0.624   NaN   No relevent experience   \n",
+      "1      33241  city_115               0.789   NaN   No relevent experience   \n",
+      "2        666  city_162               0.767  Male  Has relevent experience   \n",
+      "3      21651  city_176               0.764   NaN  Has relevent experience   \n",
+      "4      28806  city_160               0.920  Male  Has relevent experience   \n",
+      "...      ...       ...                 ...   ...                      ...   \n",
+      "10229   2785   city_21               0.624  Male   No relevent experience   \n",
+      "10230  16221  city_102               0.804  Male  Has relevent experience   \n",
+      "10231  15749  city_136               0.897   NaN  Has relevent experience   \n",
+      "10232  23759   city_21               0.624   NaN   No relevent experience   \n",
+      "10233  24692  city_142               0.727  Male  Has relevent experience   \n",
+      "\n",
+      "          no_enrollment     Graduate             STEM   15      50-99  \\\n",
+      "0      Full time course     Graduate             STEM    5        NaN   \n",
+      "1                   NaN     Graduate  Business Degree   <1        NaN   \n",
+      "2         no_enrollment      Masters             STEM  >20      50-99   \n",
+      "3      Part time course     Graduate             STEM   11        NaN   \n",
+      "4         no_enrollment  High School              NaN    5      50-99   \n",
+      "...                 ...          ...              ...  ...        ...   \n",
+      "10229     no_enrollment      Masters             STEM    2        NaN   \n",
+      "10230     no_enrollment      Masters             STEM  >20    500-999   \n",
+      "10231     no_enrollment      Masters             STEM    4  5000-9999   \n",
+      "10232               NaN  High School              NaN    6        NaN   \n",
+      "10233  Full time course     Graduate             STEM    5         10   \n",
+      "\n",
+      "              Pvt Ltd     >4     47  0.0  \n",
+      "0                 NaN  never   83.0  0.0  \n",
+      "1             Pvt Ltd  never   52.0  1.0  \n",
+      "2      Funded Startup      4    8.0  0.0  \n",
+      "3                 NaN      1   24.0  1.0  \n",
+      "4      Funded Startup      1   24.0  0.0  \n",
+      "...               ...    ...    ...  ...  \n",
+      "10229             NaN  never   30.0  0.0  \n",
+      "10230         Pvt Ltd     >4  168.0  0.0  \n",
+      "10231   Public Sector      1  130.0  0.0  \n",
+      "10232             NaN  never   28.0  1.0  \n",
+      "10233             NaN    NaN    NaN  NaN  \n",
+      "\n",
+      "[10234 rows x 14 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "df = pd.read_csv(\n",
+    "    \"C:/Users/Nabil_Ajmal khan/OneDrive/Desktop/apply/aug_train.csv\",\n",
+    "    skiprows=[0,1]\n",
+    ")\n",
+    "\n",
+    "print(df)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "764eff14-6cb6-45e9-9c89-7b00c27191cb",
+   "metadata": {},
+   "source": [
+    "<h3>Encoding parameter</h3>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "39d1a2e8-fd63-4c6f-ada0-4afc1c84d16d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "       enrollee_id      city  city_development_index gender  \\\n",
+      "0             8949  city_103                   0.920   Male   \n",
+      "1            29725   city_40                   0.776   Male   \n",
+      "2            11561   city_21                   0.624    NaN   \n",
+      "3            33241  city_115                   0.789    NaN   \n",
+      "4              666  city_162                   0.767   Male   \n",
+      "...            ...       ...                     ...    ...   \n",
+      "10231         2785   city_21                   0.624   Male   \n",
+      "10232        16221  city_102                   0.804   Male   \n",
+      "10233        15749  city_136                   0.897    NaN   \n",
+      "10234        23759   city_21                   0.624    NaN   \n",
+      "10235        24692  city_142                   0.727   Male   \n",
+      "\n",
+      "           relevent_experience enrolled_university education_level  \\\n",
+      "0      Has relevent experience       no_enrollment        Graduate   \n",
+      "1       No relevent experience       no_enrollment        Graduate   \n",
+      "2       No relevent experience    Full time course        Graduate   \n",
+      "3       No relevent experience                 NaN        Graduate   \n",
+      "4      Has relevent experience       no_enrollment         Masters   \n",
+      "...                        ...                 ...             ...   \n",
+      "10231   No relevent experience       no_enrollment         Masters   \n",
+      "10232  Has relevent experience       no_enrollment         Masters   \n",
+      "10233  Has relevent experience       no_enrollment         Masters   \n",
+      "10234   No relevent experience                 NaN     High School   \n",
+      "10235  Has relevent experience    Full time course        Graduate   \n",
+      "\n",
+      "      major_discipline experience company_size    company_type last_new_job  \\\n",
+      "0                 STEM        >20          NaN             NaN            1   \n",
+      "1                 STEM         15        50-99         Pvt Ltd           >4   \n",
+      "2                 STEM          5          NaN             NaN        never   \n",
+      "3      Business Degree         <1          NaN         Pvt Ltd        never   \n",
+      "4                 STEM        >20        50-99  Funded Startup            4   \n",
+      "...                ...        ...          ...             ...          ...   \n",
+      "10231             STEM          2          NaN             NaN        never   \n",
+      "10232             STEM        >20      500-999         Pvt Ltd           >4   \n",
+      "10233             STEM          4    5000-9999   Public Sector            1   \n",
+      "10234              NaN          6          NaN             NaN        never   \n",
+      "10235             STEM          5           10             NaN          NaN   \n",
+      "\n",
+      "       training_hours  target  \n",
+      "0                36.0     1.0  \n",
+      "1                47.0     0.0  \n",
+      "2                83.0     0.0  \n",
+      "3                52.0     1.0  \n",
+      "4                 8.0     0.0  \n",
+      "...               ...     ...  \n",
+      "10231            30.0     0.0  \n",
+      "10232           168.0     0.0  \n",
+      "10233           130.0     0.0  \n",
+      "10234            28.0     1.0  \n",
+      "10235             NaN     NaN  \n",
+      "\n",
+      "[10236 rows x 14 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "df = pd.read_csv(\n",
+    "    \"C:/Users/Nabil_Ajmal khan/OneDrive/Desktop/apply/aug_train.csv\",\n",
+    "    encoding='latin1'\n",
+    ")\n",
+    "\n",
+    "print(df)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "26920587-0b39-4018-8ec8-9d6ed2a722b6",
+   "metadata": {},
+   "source": [
+    "<h4>___skip ____bad ___line </h4>\n",
+    "<p>___it is used when you have record more than 1 in single line</p>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "94067a7d-1248-474b-8667-127bf9423f53",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "       enrollee_id      city  city_development_index gender  \\\n",
+      "0             8949  city_103                   0.920   Male   \n",
+      "1            29725   city_40                   0.776   Male   \n",
+      "2            11561   city_21                   0.624    NaN   \n",
+      "3            33241  city_115                   0.789    NaN   \n",
+      "4              666  city_162                   0.767   Male   \n",
+      "...            ...       ...                     ...    ...   \n",
+      "10231         2785   city_21                   0.624   Male   \n",
+      "10232        16221  city_102                   0.804   Male   \n",
+      "10233        15749  city_136                   0.897    NaN   \n",
+      "10234        23759   city_21                   0.624    NaN   \n",
+      "10235        24692  city_142                   0.727   Male   \n",
+      "\n",
+      "           relevent_experience enrolled_university education_level  \\\n",
+      "0      Has relevent experience       no_enrollment        Graduate   \n",
+      "1       No relevent experience       no_enrollment        Graduate   \n",
+      "2       No relevent experience    Full time course        Graduate   \n",
+      "3       No relevent experience                 NaN        Graduate   \n",
+      "4      Has relevent experience       no_enrollment         Masters   \n",
+      "...                        ...                 ...             ...   \n",
+      "10231   No relevent experience       no_enrollment         Masters   \n",
+      "10232  Has relevent experience       no_enrollment         Masters   \n",
+      "10233  Has relevent experience       no_enrollment         Masters   \n",
+      "10234   No relevent experience                 NaN     High School   \n",
+      "10235  Has relevent experience    Full time course        Graduate   \n",
+      "\n",
+      "      major_discipline experience company_size    company_type last_new_job  \\\n",
+      "0                 STEM        >20          NaN             NaN            1   \n",
+      "1                 STEM         15        50-99         Pvt Ltd           >4   \n",
+      "2                 STEM          5          NaN             NaN        never   \n",
+      "3      Business Degree         <1          NaN         Pvt Ltd        never   \n",
+      "4                 STEM        >20        50-99  Funded Startup            4   \n",
+      "...                ...        ...          ...             ...          ...   \n",
+      "10231             STEM          2          NaN             NaN        never   \n",
+      "10232             STEM        >20      500-999         Pvt Ltd           >4   \n",
+      "10233             STEM          4    5000-9999   Public Sector            1   \n",
+      "10234              NaN          6          NaN             NaN        never   \n",
+      "10235             STEM          5           10             NaN          NaN   \n",
+      "\n",
+      "       training_hours  target  \n",
+      "0                36.0     1.0  \n",
+      "1                47.0     0.0  \n",
+      "2                83.0     0.0  \n",
+      "3                52.0     1.0  \n",
+      "4                 8.0     0.0  \n",
+      "...               ...     ...  \n",
+      "10231            30.0     0.0  \n",
+      "10232           168.0     0.0  \n",
+      "10233           130.0     0.0  \n",
+      "10234            28.0     1.0  \n",
+      "10235             NaN     NaN  \n",
+      "\n",
+      "[10236 rows x 14 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "df = pd.read_csv(\n",
+    "    \"C:/Users/Nabil_Ajmal khan/OneDrive/Desktop/apply/aug_train.csv\",\n",
+    "    encoding='latin-1',on_bad_lines=\"skip\"\n",
+    ")\n",
+    "\n",
+    "print(df)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "9c6a960e-4dec-490d-84fa-a89f2b7e6bf8",
+   "metadata": {},
+   "source": [
+    "<h3>Want to change the data type of</h3>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 34,
+   "id": "02108eb3-a83c-4e2f-96b5-063520ad5d1d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Sorry!\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"Sorry!\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "dad1cacf-35cb-4b48-b4ce-5308cc3a4d3d",
+   "metadata": {},
+   "source": [
+    "<h3>____last but not least____  convertors_method_which_is_used_to_rename_someone_will_function_contribution</h3>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 32,
+   "id": "f743fea7-957c-4e59-8431-3a438c04d351",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "       enrollee_id      city  city_development_index   gender  \\\n",
+      "0             8949  city_103                   0.920  M_A_L_E   \n",
+      "1            29725   city_40                   0.776  M_A_L_E   \n",
+      "2            11561   city_21                   0.624            \n",
+      "3            33241  city_115                   0.789            \n",
+      "4              666  city_162                   0.767  M_A_L_E   \n",
+      "...            ...       ...                     ...      ...   \n",
+      "10231         2785   city_21                   0.624  M_A_L_E   \n",
+      "10232        16221  city_102                   0.804  M_A_L_E   \n",
+      "10233        15749  city_136                   0.897            \n",
+      "10234        23759   city_21                   0.624            \n",
+      "10235        24692  city_142                   0.727  M_A_L_E   \n",
+      "\n",
+      "           relevent_experience enrolled_university education_level  \\\n",
+      "0      Has relevent experience       no_enrollment        Graduate   \n",
+      "1       No relevent experience       no_enrollment        Graduate   \n",
+      "2       No relevent experience    Full time course        Graduate   \n",
+      "3       No relevent experience                 NaN        Graduate   \n",
+      "4      Has relevent experience       no_enrollment         Masters   \n",
+      "...                        ...                 ...             ...   \n",
+      "10231   No relevent experience       no_enrollment         Masters   \n",
+      "10232  Has relevent experience       no_enrollment         Masters   \n",
+      "10233  Has relevent experience       no_enrollment         Masters   \n",
+      "10234   No relevent experience                 NaN     High School   \n",
+      "10235  Has relevent experience    Full time course        Graduate   \n",
+      "\n",
+      "      major_discipline experience company_size    company_type last_new_job  \\\n",
+      "0                 STEM        >20          NaN             NaN            1   \n",
+      "1                 STEM         15        50-99         Pvt Ltd           >4   \n",
+      "2                 STEM          5          NaN             NaN        never   \n",
+      "3      Business Degree         <1          NaN         Pvt Ltd        never   \n",
+      "4                 STEM        >20        50-99  Funded Startup            4   \n",
+      "...                ...        ...          ...             ...          ...   \n",
+      "10231             STEM          2          NaN             NaN        never   \n",
+      "10232             STEM        >20      500-999         Pvt Ltd           >4   \n",
+      "10233             STEM          4    5000-9999   Public Sector            1   \n",
+      "10234              NaN          6          NaN             NaN        never   \n",
+      "10235             STEM          5           10             NaN          NaN   \n",
+      "\n",
+      "       training_hours  target  \n",
+      "0                36.0     1.0  \n",
+      "1                47.0     0.0  \n",
+      "2                83.0     0.0  \n",
+      "3                52.0     1.0  \n",
+      "4                 8.0     0.0  \n",
+      "...               ...     ...  \n",
+      "10231            30.0     0.0  \n",
+      "10232           168.0     0.0  \n",
+      "10233           130.0     0.0  \n",
+      "10234            28.0     1.0  \n",
+      "10235             NaN     NaN  \n",
+      "\n",
+      "[10236 rows x 14 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "def rename(gender):\n",
+    "    if gender == \"Male\":\n",
+    "        return \"M_A_L_E\"\n",
+    "    else:\n",
+    "        return gender\n",
+    "\n",
+    "df = pd.read_csv(\n",
+    "    \"C:/Users/Nabil_Ajmal khan/OneDrive/Desktop/apply/aug_train.csv\",\n",
+    "    encoding='latin-1',\n",
+    "    converters={\"gender\": rename}\n",
+    ")\n",
+    "\n",
+    "print(df)\n",
+    "\n",
+    "        #you will get result ____M_A_L_E"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "bf6ea28c-6b51-4e9a-b08c-d050109668b1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from reportlab.pdfgen import pdf\n",
+    "pdf_file=pdf.Canvas(\"Code.pdf\")\n",
+    "pdf_file.save()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5ec78e3a-c483-4c86-bc9d-a0918d416033",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.3"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
